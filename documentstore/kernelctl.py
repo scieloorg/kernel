@@ -1,7 +1,7 @@
 import sys
 import argparse
 import logging
-import pkg_resources
+from importlib.metadata import version
 
 from documentstore import adapters
 
@@ -14,7 +14,7 @@ Licensed under the terms of the BSD license. Please see LICENSE in the source
 code for more information.
 """
 
-VERSION = pkg_resources.get_distribution("scielo-kernel").version
+VERSION = version("scielo-kernel")
 
 LOGGER_FMT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 

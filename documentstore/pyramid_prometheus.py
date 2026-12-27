@@ -1,10 +1,10 @@
 from time import time
-import pkg_resources
+from importlib.metadata import version
 
 from pyramid.tweens import EXCVIEW
 from prometheus_client import start_http_server, Histogram, Gauge, Summary, Info
 
-_VERSION = pkg_resources.get_distribution("scielo-kernel").version
+_VERSION = version("scielo-kernel")
 
 APP_INFO = Info(
     "kernel",

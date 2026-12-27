@@ -25,6 +25,7 @@ DEFAULT_XMLPARSER = etree.XMLParser(
     remove_comments=False,
     load_dtd=False,
     no_network=True,
+    resolve_entities=False,
     collect_ids=False,
 )
 

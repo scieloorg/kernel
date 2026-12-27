@@ -2064,6 +2064,13 @@ class ObjectstoreTimeoutTests(unittest.TestCase):
 
 
 class MetadataWithStylesForArticleWithTransTitlesTests(unittest.TestCase):
+    def test_display_format_does_not_expand_xml_entities(self):
+        xml = b"""<!DOCTYPE article [<!ENTITY marker "unexpected">]>
+        <article xml:lang="en"><article-meta>
+            <article-title>Title &marker;</article-title>
+        </article-meta></article>"""
+        result = domain.display_format(xml)
+        self.assertEqual(result["article_title"]["en"], "Title &marker;")
 
     def setUp(self):
         self.xml = (

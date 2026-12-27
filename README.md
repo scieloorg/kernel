@@ -34,7 +34,7 @@ Para mais informação sobre a nova arquitetura de sistemas de informação da M
 
 ## Requisitos
 
-* Python 3.9+
+* Python 3.11+ (Python 3.13 na imagem Docker)
 * MongoDB 8.0+
 
 
@@ -69,7 +69,7 @@ separando suas URIs com espaços em branco ou quebra de linha.
 
 De maneira a garantir a consistência dos dados em ambiente de produção, recomenda-se que seja 
 habilitada a diretiva `kernel.app.mongodb.transactions.enabled`. Esta diretiva depende do uso 
-de *replica sets*. O projeto suporta MongoDB 8.0+ por meio do PyMongo 4.10.1.
+de *replica sets*. O projeto suporta MongoDB 8.0+ por meio do PyMongo 4.20+.
 Para mais detalhes acesse
 https://docs.mongodb.com/master/core/transactions/.
 
@@ -88,7 +88,7 @@ KERNEL_LIB_OBJECTSTORE_TIMEOUT | 2
 ```bash
 $ git clone https://github.com/scieloorg/kernel.git
 $ cd kernel
-$ pip install -r requirements.txt && python setup.py develop
+$ pip install -r requirements.txt -e .
 $ pserve development.ini
 ```
 
