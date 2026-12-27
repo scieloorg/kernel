@@ -22,11 +22,11 @@ setuptools.setup(
         exclude=["*.tests", "*.tests.*", "tests.*", "tests", "docs"]
     ),
     include_package_data=False,
-    python_requires=">=3.7",
+    python_requires=">=3.9",
     install_requires=[
         "lxml",
         "requests",
-        "pymongo",
+        "pymongo>=4.10.1,<5",
         "pyramid",
         "cornice",
         "cornice_swagger",
@@ -42,7 +42,7 @@ setuptools.setup(
         "Development Status :: 2 - Pre-Alpha",
         "Environment :: Other Environment",
         "License :: OSI Approved :: BSD License",
-        "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3 :: Only",
         "Operating System :: OS Independent",
     ],

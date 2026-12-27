@@ -34,8 +34,8 @@ Para mais informação sobre a nova arquitetura de sistemas de informação da M
 
 ## Requisitos
 
-* Python 3.7+
-* MongoDB
+* Python 3.9+
+* MongoDB 8.0+
 
 
 ## Implantação local
@@ -69,8 +69,8 @@ separando suas URIs com espaços em branco ou quebra de linha.
 
 De maneira a garantir a consistência dos dados em ambiente de produção, recomenda-se que seja 
 habilitada a diretiva `kernel.app.mongodb.transactions.enabled`. Esta diretiva depende do uso 
-de *replica sets*. Recomenda-se o uso do MongoDB 4.4+, caso contrário tanto o banco de dados
-quanto as coleções terão de ser criadas explicitamente pelo DBA. Para mais detalhes acesse 
+de *replica sets*. O projeto suporta MongoDB 8.0+ por meio do PyMongo 4.10.1.
+Para mais detalhes acesse
 https://docs.mongodb.com/master/core/transactions/.
 
 

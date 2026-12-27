@@ -86,9 +86,7 @@ class MongoDB:
         return self._collection("changes")
 
     def create_indexes(self):
-        self.changes.create_index(
-            [("timestamp", pymongo.ASCENDING)], unique=True, background=True
-        )
+        self.changes.create_index([("timestamp", pymongo.ASCENDING)], unique=True)
 
     def start_session(self):
         """Inicia uma sessão transacional.
