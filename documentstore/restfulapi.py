@@ -1,7 +1,7 @@
 import logging
 import os
 import base64
-import pkg_resources
+from importlib.metadata import version
 
 from pyramid.settings import asbool
 from pyramid.config import Configurator
@@ -19,6 +19,7 @@ from cornice.service import get_services
 import colander
 from slugify import slugify
 from cornice_swagger import CorniceSwagger
+from cornice_swagger.converters.schema import ArrayTypeConverter
 import sentry_sdk
 from sentry_sdk.integrations.pyramid import PyramidIntegration
 
@@ -28,7 +29,7 @@ from . import exceptions
 
 LOGGER = logging.getLogger(__name__)
 
-VERSION = pkg_resources.get_distribution("scielo-kernel").version
+VERSION = version("scielo-kernel")
 
 swagger = Service(
     name="Kernel API", path="/__api__", description="Kernel API documentation"
@@ -1121,9 +1122,22 @@ def register_rendition_version(request):
     return HTTPNoContent("journal updated successfully")
 
 
+class MonthRangeConverter(ArrayTypeConverter):
+    """Documenta o intervalo de meses como uma lista de dois inteiros."""
+
+    def convert_type(self, schema_node):
+        schema = super().convert_type(schema_node)
+        schema.update(minItems=2, maxItems=2)
+        return schema
+
+
+class KernelSwagger(CorniceSwagger):
+    custom_type_converters = {colander.Tuple: MonthRangeConverter}
+
+
 @swagger.get()
 def openAPI_spec(request):
-    doc = CorniceSwagger(get_services())
+    doc = KernelSwagger(get_services())
     doc.summary_docstrings = True
     return doc.generate("Kernel", "0.1")
 

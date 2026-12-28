@@ -20,13 +20,22 @@ __all__ = ["Document"]
 
 LOGGER = logging.getLogger(__name__)
 
+
+class _IgnoreExternalResources(etree.Resolver):
+    def resolve(self, url, public_id, context):
+        # Some libxml2 versions request the external subset even with load_dtd=False.
+        return self.resolve_string(b"", context)
+
+
 DEFAULT_XMLPARSER = etree.XMLParser(
     remove_blank_text=False,
     remove_comments=False,
     load_dtd=False,
     no_network=True,
+    resolve_entities=False,
     collect_ids=False,
 )
+DEFAULT_XMLPARSER.resolvers.add(_IgnoreExternalResources())
 
 SUBJECT_AREAS = (
     "Agricultural Sciences",
@@ -168,11 +177,11 @@ def get_static_assets(xml_et):
     """Retorna uma lista das URIs dos ativos digitais de ``xml_et``.
     """
     paths = [
-        "//graphic[@xlink:href]",
-        "//media[@xlink:href]",
-        "//inline-graphic[@xlink:href]",
-        "//supplementary-material[@xlink:href]",
-        "//inline-supplementary-material[@xlink:href]",
+        ".//graphic[@xlink:href]",
+        ".//media[@xlink:href]",
+        ".//inline-graphic[@xlink:href]",
+        ".//supplementary-material[@xlink:href]",
+        ".//inline-supplementary-material[@xlink:href]",
     ]
 
     iterators = [
@@ -319,7 +328,7 @@ def _display_format_get_content(node):
     content = etree.tostring(node, encoding='utf-8').decode("utf-8")
     content = content[content.find(">")+1:]
     content = content[:content.rfind("</")]
-    return content
+    return content.strip()
 
 
 def _display_format_remove_xref(node):

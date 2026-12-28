@@ -416,5 +416,5 @@ class MongoDBTests(unittest.TestCase):
             mongodb = adapters.MongoDB("mongodb://test_db:27017", dbname="store")
             mongodb.create_indexes()
             mock_mongodb_collection.create_index.assert_called_with(
-                [("timestamp", pymongo.ASCENDING)], unique=True, background=True
+                [("timestamp", pymongo.ASCENDING)], unique=True
             )

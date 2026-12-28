@@ -1,10 +1,7 @@
-version: '2'
-
 services:
     db:
-        image: mongo:latest
+        image: mongo:8.0
         restart: always
-        user: mongodb
         ports:
             - "27017:27017"
         volumes:

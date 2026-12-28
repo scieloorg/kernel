@@ -194,6 +194,15 @@ class FetchDocumentsBundleTest(unittest.TestCase):
 
 
 class DocumentsBundleSchemaTest(unittest.TestCase):
+    def test_openapi_describes_month_range_as_two_integers(self):
+        spec = restfulapi.openAPI_spec(None)
+        parameters = spec["paths"]["/bundles/{bundle_id}"]["put"]["parameters"]
+        months = parameters[0]["schema"]["properties"]["publication_months"]
+        interval = months["properties"]["range"]
+        self.assertEqual(interval["type"], "array")
+        self.assertEqual(interval["items"]["type"], "integer")
+        self.assertEqual((interval["minItems"], interval["maxItems"]), (2, 2))
+
     def test_none_of_fields_required(self):
         data = apptesting.documents_bundle_registry_data_fixture()
         for field_name in data.keys():

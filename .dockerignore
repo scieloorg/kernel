@@ -1,0 +1,7 @@
+.git
+.gitignore
+build/
+datadir/
+*.egg-info/
+__pycache__/
+*.py[cod]
