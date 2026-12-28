@@ -3,6 +3,7 @@ from unittest import mock
 import functools
 from copy import deepcopy
 import datetime
+from pathlib import Path
 
 from documentstore import domain, exceptions
 
@@ -2061,6 +2062,29 @@ class ObjectstoreTimeoutTests(unittest.TestCase):
         request_get.assert_called_once_with(
             "https://example.org/doc.xml", timeout=15.5
         )
+
+
+class RemoteXMLTests(unittest.TestCase):
+    @mock.patch("documentstore.domain.fetch_data")
+    def test_jats_doctype_is_preserved_without_loading_remote_dtd(self, fetch):
+        dtd = "http://jats.nlm.nih.gov/publishing/1.1/JATS-journalpublishing1.dtd"
+        fetch.return_value = (
+            f'<!DOCTYPE article SYSTEM "{dtd}">'
+            '<article xml:lang="pt"><front><article-meta><title-group>'
+            '<article-title>Teste</article-title>'
+            '</title-group></article-meta></front></article>'
+        ).encode()
+        tree, _ = domain.assets_from_remote_xml("https://example.org/article.xml")
+        self.assertEqual(tree.docinfo.system_url, dtd)
+        metadata = domain.display_format(fetch.return_value)
+        self.assertEqual(metadata["article_title"]["pt"], "Teste")
+
+    @mock.patch("documentstore.domain.fetch_data")
+    def test_local_dtd_is_ignored(self, fetch):
+        uri = Path(__file__).resolve().as_uri()
+        fetch.return_value = f'<!DOCTYPE article SYSTEM "{uri}"><article/>'.encode()
+        tree, _ = domain.assets_from_remote_xml("https://example.org/article.xml")
+        self.assertEqual(tree.getroot().tag, "article")
 
 
 class MetadataWithStylesForArticleWithTransTitlesTests(unittest.TestCase):

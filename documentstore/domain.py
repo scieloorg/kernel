@@ -20,6 +20,13 @@ __all__ = ["Document"]
 
 LOGGER = logging.getLogger(__name__)
 
+
+class _IgnoreExternalResources(etree.Resolver):
+    def resolve(self, url, public_id, context):
+        # Some libxml2 versions request the external subset even with load_dtd=False.
+        return self.resolve_string(b"", context)
+
+
 DEFAULT_XMLPARSER = etree.XMLParser(
     remove_blank_text=False,
     remove_comments=False,
@@ -28,6 +35,7 @@ DEFAULT_XMLPARSER = etree.XMLParser(
     resolve_entities=False,
     collect_ids=False,
 )
+DEFAULT_XMLPARSER.resolvers.add(_IgnoreExternalResources())
 
 SUBJECT_AREAS = (
     "Agricultural Sciences",
