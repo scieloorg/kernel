@@ -3,6 +3,7 @@ from unittest import mock
 import functools
 from copy import deepcopy
 import datetime
+import warnings
 from pathlib import Path
 
 from documentstore import domain, exceptions
@@ -2065,6 +2066,23 @@ class ObjectstoreTimeoutTests(unittest.TestCase):
 
 
 class RemoteXMLTests(unittest.TestCase):
+    @mock.patch("documentstore.domain.fetch_data")
+    def test_nested_assets_are_found_without_future_warnings(self, fetch):
+        fetch.return_value = b"""<article xmlns:xlink="http://www.w3.org/1999/xlink">
+            <body><graphic xlink:href="figure.png"/><graphic/>
+                <media xlink:href="video.mp4"/>
+                <p><inline-graphic xlink:href="formula.png"/></p>
+                <supplementary-material xlink:href="data.csv"/>
+                <inline-supplementary-material xlink:href="notes.pdf"/>
+            </body></article>"""
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", FutureWarning)
+            _, assets = domain.assets_from_remote_xml("https://example.org/article.xml")
+        self.assertEqual(
+            [href for href, element in assets],
+            ["figure.png", "video.mp4", "formula.png", "data.csv", "notes.pdf"],
+        )
+
     @mock.patch("documentstore.domain.fetch_data")
     def test_jats_doctype_is_preserved_without_loading_remote_dtd(self, fetch):
         dtd = "http://jats.nlm.nih.gov/publishing/1.1/JATS-journalpublishing1.dtd"

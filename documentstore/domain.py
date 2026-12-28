@@ -177,11 +177,11 @@ def get_static_assets(xml_et):
     """Retorna uma lista das URIs dos ativos digitais de ``xml_et``.
     """
     paths = [
-        "//graphic[@xlink:href]",
-        "//media[@xlink:href]",
-        "//inline-graphic[@xlink:href]",
-        "//supplementary-material[@xlink:href]",
-        "//inline-supplementary-material[@xlink:href]",
+        ".//graphic[@xlink:href]",
+        ".//media[@xlink:href]",
+        ".//inline-graphic[@xlink:href]",
+        ".//supplementary-material[@xlink:href]",
+        ".//inline-supplementary-material[@xlink:href]",
     ]
 
     iterators = [
